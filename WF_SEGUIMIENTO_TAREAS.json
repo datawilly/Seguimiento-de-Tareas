@@ -1,0 +1,462 @@
+{
+  "name": "WF_SEGUIMIENTO_TAREAS",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            },
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                5
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "id": "e1d4e00e-77c9-4b0d-9ea7-1c0505ada917",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "additionalFields": {}
+      },
+      "id": "f4d50303-0d5b-40a6-b2da-28a11231a6ef",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        224
+      ],
+      "webhookId": "seg-telegram-trigger",
+      "credentials": {
+        "telegramApi": {
+          "id": "xlYus6rCxQ71a8UI",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run_id",
+              "name": "run_id",
+              "value": "={{ \"SEG_\" + $now.format('yyyyMMdd_HHmmss') }}",
+              "type": "string"
+            },
+            {
+              "id": "run_date",
+              "name": "run_date",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "sheet_id",
+              "name": "sheet_id",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "sheet_tab",
+              "name": "sheet_tab",
+              "value": "Status Rutas",
+              "type": "string"
+            },
+            {
+              "id": "header_row",
+              "name": "header_row",
+              "value": 4,
+              "type": "number"
+            },
+            {
+              "id": "email_to",
+              "name": "email_to",
+              "value": "your_email@example.com",
+              "type": "string"
+            },
+            {
+              "id": "umbral_post_construccion",
+              "name": "umbral_post_construccion",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "umbral_por_construir",
+              "name": "umbral_por_construir",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "trigger_source",
+              "name": "trigger_source",
+              "value": "schedule",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f8fe97ac-e9ce-4672-9287-7f05ca28a6a1",
+      "name": "Set Config (Schedule)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        272,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "run_id",
+              "name": "run_id",
+              "value": "={{ \"SEG_\" + $now.format('yyyyMMdd_HHmmss') }}",
+              "type": "string"
+            },
+            {
+              "id": "run_date",
+              "name": "run_date",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "sheet_id",
+              "name": "sheet_id",
+              "value": "YOUR_GOOGLE_SHEET_ID",
+              "type": "string"
+            },
+            {
+              "id": "sheet_tab",
+              "name": "sheet_tab",
+              "value": "Status Rutas",
+              "type": "string"
+            },
+            {
+              "id": "header_row",
+              "name": "header_row",
+              "value": 4,
+              "type": "number"
+            },
+            {
+              "id": "email_to",
+              "name": "email_to",
+              "value": "your_email@example.com",
+              "type": "string"
+            },
+            {
+              "id": "umbral_post_construccion",
+              "name": "umbral_post_construccion",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "umbral_por_construir",
+              "name": "umbral_por_construir",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "trigger_source",
+              "name": "trigger_source",
+              "value": "telegram",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "86349e7a-5a1c-4582-a4ed-131b64dbf2a0",
+      "name": "Set Config (Telegram)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        272,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Status Rutas",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "id": "abba35f1-0e38-4fd4-aeaa-eaa365a45048",
+      "name": "Google Sheets - Read Status Rutas",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gCqnf91mbI9HtC3V",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nodo 5: Filter Active OTs\nconst items = $input.all();\nconst config = $('Set Config (Schedule)').first()?.json ?? $('Set Config (Telegram)').first()?.json;\n\nconst statusExcluidos = ['COBRADA', 'ANULADA', 'CANCELADA', 'SUSPENDIDA'];\n\nconst activas = [];\n\nfor (const item of items) {\n  const j = item.json;\n  const estatus = (j['ESTATUS'] || '').toString().trim().toUpperCase();\n  \n  if (!estatus || statusExcluidos.includes(estatus)) continue;\n  \n  activas.push({\n    json: {\n      ot_number: (j['OT'] || '').toString().trim(),\n      anexo: (j['NUMERO ANEXO'] || '').toString().trim(),\n      nombre: (j['Nombre'] || '').toString().trim().substring(0, 200),\n      tarea: (j['Tarea'] || '').toString().trim(),\n      estatus: estatus,\n      jefe_grupo: (j['JEFE DE GRUPO-HC'] || '').toString().trim(),\n      coordinador: (j['COORDINADOR -ZR'] || '').toString().trim(),\n      fecha_inicio: j['FECHA INICIO'] || j['FECHA\\nINICIO'] || null,\n      fecha_fin: j['FECHA FIN'] || j['FECHA\\nFIN'] || null,\n      costo: parseFloat(j['COSTO'] || 0) || 0,\n      run_id: config.run_id,\n      run_date: config.run_date\n    }\n  });\n}\n\nreturn activas;"
+      },
+      "id": "b38cbb8d-7243-4fda-8ab5-099fefcd5aef",
+      "name": "Code - Filter Active OTs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        752,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT DISTINCT ON (ot_number)\n  ot_number,\n  estatus AS estatus_prev,\n  run_date AS last_run_date\nFROM wf_seguimiento_snapshots\nORDER BY ot_number, run_date DESC;",
+        "options": {}
+      },
+      "id": "5cf380ab-0e99-4ef4-aa45-c92f04a526c8",
+      "name": "Postgres - Fetch Last Snapshot",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        960,
+        112
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "OGopVnSrpRrSCr56",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nodo 8: Compute Deltas + Evaluate Alerts\nconst activeOTs = $('Code - Filter Active OTs').all();\nconst snapshots = $('Postgres - Fetch Last Snapshot').all();\nconst config = $('Set Config (Schedule)').first()?.json ?? $('Set Config (Telegram)').first()?.json;\n\nconst UMBRAL_POST = config.umbral_post_construccion || 3;\nconst UMBRAL_PC = config.umbral_por_construir || 15;\n\n// Crear mapa de snapshots anteriores por ID unico\nconst prevMap = {};\nfor (const snap of snapshots) {\n  const s = snap.json;\n  if (s.ot_number || s.tarea) {\n    const key = s.ot_number || s.tarea;\n    prevMap[key] = {\n      estatus_prev: s.estatus_prev,\n      last_run_date: s.last_run_date\n    };\n  }\n}\n\nconst now = new Date();\nconst statusPostConstruccion = ['FO', 'POR FISCALIZAR', 'DEP. FISCALIZACION', 'COMPRAS', 'FACTURADO', 'ARREGLOS', 'DEVOLUCIONES'];\n\nconst results = [];\nconst alertas = [];\nconst cambios = [];\n\nfor (const item of activeOTs) {\n  const ot = item.json;\n  // ID unico: ot_number si existe, sino tarea\n  const uid = ot.ot_number || ot.tarea;\n  if (!uid) continue;\n  \n  const prev = prevMap[uid] || null;\n  \n  const cambio_detectado = prev ? (prev.estatus_prev !== ot.estatus) : true;\n  const estatus_anterior = prev ? prev.estatus_prev : null;\n  \n  // Calcular dias en estatus\n  let dias_en_estatus = 0;\n  if (prev && !cambio_detectado && prev.last_run_date) {\n    const lastDate = new Date(prev.last_run_date);\n    dias_en_estatus = Math.floor((now - lastDate) / (1000 * 60 * 60 * 24));\n  }\n  \n  // Registrar cambios (solo si hay snapshot previo)\n  if (cambio_detectado && prev) {\n    cambios.push({\n      ot_number: ot.ot_number,\n      tarea: ot.tarea,\n      nombre: ot.nombre,\n      de: estatus_anterior,\n      a: ot.estatus,\n      jefe_grupo: ot.jefe_grupo,\n      coordinador: ot.coordinador\n    });\n  }\n  \n  // Evaluar alertas por estancamiento\n  let alerta_tipo = null;\n  \n  if (ot.estatus === 'POR CONSTRUIR' && dias_en_estatus >= UMBRAL_PC) {\n    alerta_tipo = 'ESTANCADA_QUINCENAL';\n  } else if (ot.estatus === 'MATERIALES' && dias_en_estatus >= UMBRAL_POST) {\n    alerta_tipo = 'MATERIALES_PENDIENTE';\n  } else if (statusPostConstruccion.includes(ot.estatus) && dias_en_estatus >= UMBRAL_POST) {\n    alerta_tipo = 'ESTANCADA_POST_CONSTRUCCION';\n  }\n  \n  if (alerta_tipo) {\n    alertas.push({\n      ot_number: ot.ot_number,\n      tarea: ot.tarea,\n      nombre: ot.nombre,\n      estatus: ot.estatus,\n      dias_en_estatus: dias_en_estatus,\n      alerta_tipo: alerta_tipo,\n      jefe_grupo: ot.jefe_grupo,\n      coordinador: ot.coordinador\n    });\n  }\n  \n  results.push({\n    json: {\n      ...ot,\n      dias_en_estatus,\n      cambio_detectado,\n      estatus_anterior\n    }\n  });\n}\n\n// Resumen por status\nconst resumen = {};\nfor (const item of activeOTs) {\n  const est = item.json.estatus;\n  if (!resumen[est]) resumen[est] = { count: 0, costo_total: 0 };\n  resumen[est].count++;\n  resumen[est].costo_total += item.json.costo;\n}\n\n// Pasar metadata en el primer item\nif (results.length > 0) {\n  results[0].json._resumen = resumen;\n  results[0].json._alertas = alertas;\n  results[0].json._cambios = cambios;\n  results[0].json._total_activas = activeOTs.length;\n}\n\nreturn results;"
+      },
+      "id": "7dc93bd3-2272-48f6-af2b-6fbbec40a347",
+      "name": "Code - Compute Deltas + Alerts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1184,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO wf_seguimiento_snapshots \n  (run_id, run_date, ot_number, anexo, nombre, tarea, descripcion, estatus, jefe_grupo, coordinador, fecha_inicio, fecha_fin, costo, dias_en_estatus, cambio_detectado, estatus_anterior)\nVALUES (\n  '{{ $json.run_id }}',\n  '{{ $json.run_date }}',\n  '{{ $json.ot_number }}',\n  '{{ $json.anexo }}',\n  '{{ $json.nombre.replace(/'/g, \"''\") }}',\n  '{{ $json.tarea }}',\n  '{{ $json.nombre.replace(/'/g, \"''\") }}',\n  '{{ $json.estatus }}',\n  '{{ $json.jefe_grupo }}',\n  '{{ $json.coordinador }}',\n  {{ $json.fecha_inicio ? \"'\" + $json.fecha_inicio + \"'\" : \"NULL\" }},\n  {{ $json.fecha_fin ? \"'\" + $json.fecha_fin + \"'\" : \"NULL\" }},\n  {{ $json.costo || 0 }},\n  {{ $json.dias_en_estatus || 0 }},\n  {{ $json.cambio_detectado }},\n  {{ $json.estatus_anterior ? \"'\" + $json.estatus_anterior + \"'\" : \"NULL\" }}\n);",
+        "options": {}
+      },
+      "id": "e09f7da3-1940-4cbf-8712-6a8e35a61825",
+      "name": "Postgres - Save Snapshot",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1408,
+        112
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "OGopVnSrpRrSCr56",
+          "name": "Postgres account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Nodo 10: Build Email Body (HTML)\nconst allItems = $('Code - Compute Deltas + Alerts').all();\nconst first = allItems[0].json;\n\nconst resumen = first._resumen || {};\nconst alertas = first._alertas || [];\nconst cambios = first._cambios || [];\nconst totalActivas = first._total_activas || 0;\nconst config = $('Set Config (Schedule)').first()?.json ?? $('Set Config (Telegram)').first()?.json;\n\nconst fechaReporte = new Date().toLocaleDateString('es-EC', {\n  weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'\n});\n\nconst UMBRAL_POST = config.umbral_post_construccion || 3;\nconst UMBRAL_PC = config.umbral_por_construir || 15;\n\nconst ordenStatus = [\n  'POR CONSTRUIR', 'MATERIALES', 'CONSTRUCCION', 'FO',\n  'POR FISCALIZAR', 'ARREGLOS', 'DEP. FISCALIZACION',\n  'COMPRAS', 'FACTURADO'\n];\n\n// Resumen por status\nlet resumenHTML = '';\nlet costoGlobal = 0;\nfor (const est of ordenStatus) {\n  if (resumen[est]) {\n    const r = resumen[est];\n    costoGlobal += r.costo_total;\n    resumenHTML += `<tr>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;font-weight:500;\">${est}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;text-align:center;\">${r.count}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;text-align:right;\">$${r.costo_total.toLocaleString('es-EC', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>\n    </tr>`;\n  }\n}\nfor (const est of Object.keys(resumen)) {\n  if (!ordenStatus.includes(est)) {\n    const r = resumen[est];\n    costoGlobal += r.costo_total;\n    resumenHTML += `<tr>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${est}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;text-align:center;\">${r.count}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;text-align:right;\">$${r.costo_total.toLocaleString('es-EC', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>\n    </tr>`;\n  }\n}\n\n// Cambios de status\nlet cambiosHTML = '';\nif (cambios.length === 0) {\n  cambiosHTML = '<p style=\"color:#666;padding:12px;\">No se detectaron cambios de status desde el ultimo reporte.</p>';\n} else {\n  cambiosHTML = '<table style=\"width:100%;border-collapse:collapse;font-size:14px;\">';\n  cambiosHTML += '<tr style=\"background:#f5f5f5;\"><th style=\"padding:8px 12px;text-align:left;\">OT</th><th style=\"padding:8px 12px;text-align:left;\">Nombre</th><th style=\"padding:8px 12px;text-align:left;\">De</th><th style=\"padding:8px 12px;text-align:left;\">A</th><th style=\"padding:8px 12px;text-align:left;\">Responsable</th></tr>';\n  for (const c of cambios) {\n    cambiosHTML += `<tr>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${c.ot_number || c.tarea}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${c.nombre.substring(0, 50)}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\"><span style=\"background:#ffebee;padding:2px 8px;border-radius:4px;\">${c.de}</span></td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\"><span style=\"background:#e8f5e9;padding:2px 8px;border-radius:4px;\">${c.a}</span></td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${c.jefe_grupo || c.coordinador}</td>\n    </tr>`;\n  }\n  cambiosHTML += '</table>';\n}\n\n// Alertas\nlet alertasHTML = '';\nif (alertas.length === 0) {\n  alertasHTML = '<p style=\"color:#666;padding:12px;\">No hay alertas de estancamiento activas.</p>';\n} else {\n  alertasHTML = '<table style=\"width:100%;border-collapse:collapse;font-size:14px;\">';\n  alertasHTML += '<tr style=\"background:#fff3e0;\"><th style=\"padding:8px 12px;text-align:left;\">OT</th><th style=\"padding:8px 12px;text-align:left;\">Nombre</th><th style=\"padding:8px 12px;text-align:left;\">Status</th><th style=\"padding:8px 12px;text-align:center;\">Dias</th><th style=\"padding:8px 12px;text-align:left;\">Coordinador</th></tr>';\n  for (const a of alertas) {\n    const colorDias = a.dias_en_estatus >= 10 ? '#d32f2f' : a.dias_en_estatus >= 5 ? '#f57c00' : '#ffa000';\n    alertasHTML += `<tr>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${a.ot_number || a.tarea}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${a.nombre.substring(0, 50)}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${a.estatus}</td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;text-align:center;\"><strong style=\"color:${colorDias};\">${a.dias_en_estatus}d</strong></td>\n      <td style=\"padding:8px 12px;border-bottom:1px solid #e0e0e0;\">${a.coordinador}</td>\n    </tr>`;\n  }\n  alertasHTML += '</table>';\n}\n\n// Email completo\nconst emailSubject = `[Seguimiento OTs] Reporte ${fechaReporte} - ${totalActivas} activas, ${alertas.length} alertas`;\n\nconst emailBody = `\n<div style=\"font-family:Arial,sans-serif;max-width:800px;margin:0 auto;\">\n  <div style=\"background:#1a237e;color:white;padding:20px 24px;border-radius:8px 8px 0 0;\">\n    <h1 style=\"margin:0;font-size:20px;\">Seguimiento de Ordenes de Trabajo</h1>\n    <p style=\"margin:4px 0 0;opacity:0.85;font-size:14px;\">${fechaReporte} - Generado ${config.trigger_source === 'telegram' ? 'bajo demanda (Telegram)' : 'automaticamente'}</p>\n  </div>\n  \n  <div style=\"background:#f5f5f5;padding:16px 24px;\">\n    <table style=\"width:100%;\"><tr>\n      <td style=\"text-align:center;\"><strong style=\"font-size:24px;color:#1a237e;\">${totalActivas}</strong><br><span style=\"font-size:12px;color:#666;\">OTs activas</span></td>\n      <td style=\"text-align:center;\"><strong style=\"font-size:24px;color:#2e7d32;\">${cambios.length}</strong><br><span style=\"font-size:12px;color:#666;\">Cambios</span></td>\n      <td style=\"text-align:center;\"><strong style=\"font-size:24px;color:#e65100;\">${alertas.length}</strong><br><span style=\"font-size:12px;color:#666;\">Alertas</span></td>\n      <td style=\"text-align:center;\"><strong style=\"font-size:24px;color:#1a237e;\">$${costoGlobal.toLocaleString('es-EC', {minimumFractionDigits:2, maximumFractionDigits:2})}</strong><br><span style=\"font-size:12px;color:#666;\">Costo total</span></td>\n    </tr></table>\n  </div>\n\n  <div style=\"padding:24px;background:white;\">\n    <h2 style=\"font-size:16px;color:#1a237e;border-bottom:2px solid #1a237e;padding-bottom:8px;\">Resumen por status</h2>\n    <table style=\"width:100%;border-collapse:collapse;font-size:14px;\">\n      <tr style=\"background:#e8eaf6;\"><th style=\"padding:8px 12px;text-align:left;\">Status</th><th style=\"padding:8px 12px;text-align:center;\">Cantidad</th><th style=\"padding:8px 12px;text-align:right;\">Costo total</th></tr>\n      ${resumenHTML}\n      <tr style=\"background:#e8eaf6;font-weight:bold;\">\n        <td style=\"padding:8px 12px;\">TOTAL</td>\n        <td style=\"padding:8px 12px;text-align:center;\">${totalActivas}</td>\n        <td style=\"padding:8px 12px;text-align:right;\">$${costoGlobal.toLocaleString('es-EC', {minimumFractionDigits:2, maximumFractionDigits:2})}</td>\n      </tr>\n    </table>\n  </div>\n\n  <div style=\"padding:24px;background:white;\">\n    <h2 style=\"font-size:16px;color:#2e7d32;border-bottom:2px solid #2e7d32;padding-bottom:8px;\">Cambios de status (${cambios.length})</h2>\n    ${cambiosHTML}\n  </div>\n\n  <div style=\"padding:24px;background:white;\">\n    <h2 style=\"font-size:16px;color:#e65100;border-bottom:2px solid #e65100;padding-bottom:8px;\">Alertas de estancamiento (${alertas.length})</h2>\n    <p style=\"font-size:12px;color:#888;margin-bottom:12px;\">Umbrales: Post-construccion ${UMBRAL_POST} dias | Por construir ${UMBRAL_PC} dias</p>\n    ${alertasHTML}\n  </div>\n\n  <div style=\"padding:16px 24px;background:#f5f5f5;border-radius:0 0 8px 8px;text-align:center;font-size:12px;color:#999;\">\n    WF_SEGUIMIENTO_TAREAS v1.0 - clawd-stack - Run: ${config.run_id}\n  </div>\n</div>`;\n\nreturn [{\n  json: {\n    email_to: config.email_to,\n    email_subject: emailSubject,\n    email_body: emailBody,\n    run_id: config.run_id,\n    trigger_source: config.trigger_source,\n    total_activas: totalActivas,\n    total_cambios: cambios.length,\n    total_alertas: alertas.length\n  }\n}];"
+      },
+      "id": "3e8302bf-eb98-4235-9a76-2543fb4bec2f",
+      "name": "Code - Build Email Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1632,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email_to }}",
+        "subject": "={{ $json.email_subject }}",
+        "message": "={{ $json.email_body }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1840,
+        112
+      ],
+      "id": "9f2a780d-c1d1-44d5-9387-01cb974e2d78",
+      "name": "Send a message",
+      "webhookId": "c92af1ee-80c5-4f7d-bbe1-bd29385750e2",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uHsQdrtqDkkQ5zHU",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Config (Schedule)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Config (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Config (Schedule)": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets - Read Status Rutas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Config (Telegram)": {
+      "main": [
+        []
+      ]
+    },
+    "Google Sheets - Read Status Rutas": {
+      "main": [
+        [
+          {
+            "node": "Code - Filter Active OTs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Filter Active OTs": {
+      "main": [
+        [
+          {
+            "node": "Postgres - Fetch Last Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres - Fetch Last Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Code - Compute Deltas + Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Compute Deltas + Alerts": {
+      "main": [
+        [
+          {
+            "node": "Postgres - Save Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Postgres - Save Snapshot": {
+      "main": [
+        [
+          {
+            "node": "Code - Build Email Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code - Build Email Body": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "158b5469-fb14-440b-abfa-9006ccd46086",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "INSTANCE_ID"
+  },
+  "id": "Lu1RQEp51IyRvdl6oJokS",
+  "tags": [
+    {
+      "updatedAt": "2026-03-19T01:48:47.795Z",
+      "createdAt": "2026-03-19T01:48:47.795Z",
+      "id": "JUEU5s5ZrsGMtdeD",
+      "name": "seguimiento"
+    }
+  ]
+}
